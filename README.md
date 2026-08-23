@@ -1,5 +1,7 @@
 # 🐍 Python-Kurs-Dummies
 
+**Live: https://python-for-dummies.vercel.app**
+
 Ein interaktiver Python-Kurs zum Selbstlernen — von der ersten VS-Code-Einrichtung bis zur eigenen KI-Integration. **43 Lektionen** in vier Kapiteln, jede mit Erklärung, Beispiel und einer Übung, die geprüft wird.
 
 Der Aufbau orientiert sich an den drei DataCamp-Tracks *Python Programming Fundamentals*, *Python Data Fundamentals* und *Associate AI Engineer for Developers* — die Inhalte sind vollständig eigenständig geschrieben.
@@ -90,4 +92,4 @@ Tauscht man `kurs_ai` gegen `anthropic` und setzt einen echten Schlüssel, läuf
 
 ## Deployment
 
-Statische Seite, kein Build. Auf Vercel als Framework „Other" importieren, Build-Command leer lassen — bei jedem Push auf `main` wird automatisch neu deployt.
+Statische Seite, kein Build. Läuft auf Vercel als Projekt **`python-for-dummies`** (Framework „Other", kein Build-Command) — bei jedem Push auf `main` wird automatisch neu deployt.
