@@ -92,6 +92,7 @@ print(name)`,
       erklaerung: [
         '<code>name</code> und <code>print</code> bekommen in VS Code unterschiedliche Farben — du siehst sofort, was Python-Befehl ist und was dein eigener Name.',
         'Vertippst du dich bei <code>print</code>, unterringelt VS Code das Wort rot, noch bevor du das Programm startest.',
+        'Dir fällt vielleicht auf: <code>"Michael"</code> steht in Anführungszeichen, <code>name</code> nicht. Das ist kein Zufall — dazu mehr gleich in Kapitel 2, wenn es um Variablen geht.',
       ],
       hinweis: 'Die Farben in diesem Kurs sind übrigens dieselbe Idee — nur direkt hier im Browser.',
     },

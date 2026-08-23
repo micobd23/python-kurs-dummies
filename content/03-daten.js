@@ -12,7 +12,8 @@ export const DATEN = [
     einleitung: `
       <p>Bei einer Liste holst du Werte über die Position: <code>liste[0]</code>. Bei einem <strong>Dictionary</strong> holst du sie über einen <strong>Schlüssel</strong>: <code>person["name"]</code>. Viel lesbarer, sobald ein Wert eine Bedeutung hat.</p>
       <p>Geschweifte Klammern, und jedes Paar ist <code>"schluessel": wert</code>. Ein Dictionary ist die natürliche Form für „ein Ding mit mehreren Eigenschaften“ — ein Nutzer, ein Produkt, eine Messung.</p>
-      <p>Wichtig: <code>person["email"]</code> bricht mit einem <code>KeyError</code> ab, wenn es den Schlüssel nicht gibt. <code>person.get("email")</code> gibt stattdessen <code>None</code> zurück — oder einen Standardwert, den du angibst.</p>`,
+      <p>Wichtig: <code>person["email"]</code> bricht mit einem <code>KeyError</code> ab, wenn es den Schlüssel nicht gibt. <code>person.get("email")</code> gibt stattdessen <code>None</code> zurück — oder einen Standardwert, den du angibst.</p>
+      <p>Achtung, Verwechslungsgefahr: Bei einem Funktionsaufruf wie <code>gruss(name="Tim")</code> stand ein <strong>Gleichheitszeichen</strong>. Bei einem Dictionary steht zwischen Schlüssel und Wert ein <strong>Doppelpunkt</strong>: <code>{"name": "Tim"}</code>. Sieht ähnlich aus, ist aber zweierlei — Doppelpunkt beim Anlegen eines Dictionary-Eintrags, Gleichheitszeichen beim Benennen eines Funktionsarguments.</p>`,
     beispiel: {
       titel: 'Anlegen, lesen, ergänzen',
       code: `person = {
@@ -122,7 +123,12 @@ print(bester["artikel"])`,
     einleitung: `
       <p>Neben Liste und Dictionary gibt es noch zwei Sammlungen, die du kennen solltest:</p>
       <p><strong>Tupel</strong> <code>(a, b)</code> — wie eine Liste, aber <em>unveränderlich</em>. Nimm es für Dinge, die zusammengehören und sich nicht ändern: Koordinaten, ein Rückgabepaar aus einer Funktion. Dass es unveränderlich ist, ist ein Vorteil: niemand kann es aus Versehen verändern.</p>
-      <p><strong>Set</strong> <code>{a, b}</code> — eine Menge <em>ohne Duplikate</em> und ohne feste Reihenfolge. Der schnellste Weg, Doppelte loszuwerden oder zu prüfen, ob etwas enthalten ist.</p>`,
+      <p><strong>Set</strong> <code>{a, b}</code> — eine Menge <em>ohne Duplikate</em> und ohne feste Reihenfolge. Der schnellste Weg, Doppelte loszuwerden oder zu prüfen, ob etwas enthalten ist.</p>
+      <p>Zwei Stolpersteine, die hier zum ersten Mal zusammentreffen:</p>
+      <ul>
+        <li>Geschweifte Klammern <code>{}</code> bedeuten je nach Zusammenhang etwas anderes: bei einem Dictionary <code>{"a": 1}</code> Schlüssel-Wert-Paare, bei einem Set <code>{1, 2}</code> nur einzelne Werte, und in einem f-String <code>f"{name}"</code> „hier kommt eine Variable rein“. Python entscheidet anhand des Inhalts, was gemeint ist.</li>
+        <li><code>in</code> hast du schon bei <code>for x in liste:</code> gesehen — dort heißt es „geh alle Elemente durch“. Bei <code>"tim" in eindeutig</code> ist es eine <strong>Frage</strong>: „ist das enthalten?“, Antwort <code>True</code> oder <code>False</code>. Gleiches Wort, zwei verschiedene Aufgaben, die sich am Zusammenhang unterscheiden lassen.</li>
+      </ul>`,
     beispiel: {
       titel: 'Beide im Einsatz',
       code: `# Tupel - unveraenderlich
