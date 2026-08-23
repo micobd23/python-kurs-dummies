@@ -1,0 +1,148 @@
+/* ============================================================
+   layout.css — Grundgerüst: Sidebar, Topbar, Inhaltsspalte
+   ============================================================ */
+
+.huelle {
+  display: grid;
+  grid-template-columns: var(--menue-breite) 1fr;
+  min-height: 100vh;
+}
+
+/* ---------------- Sidebar ---------------- */
+.menue {
+  background: var(--flaeche-menue);
+  border-right: 1px solid var(--linie);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.menue-kopf {
+  padding: 20px 20px 16px;
+  border-bottom: 1px solid var(--linie);
+  position: sticky;
+  top: 0;
+  background: var(--flaeche-menue);
+  z-index: 2;
+}
+
+.marke {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 680;
+  font-size: 1.02rem;
+  letter-spacing: -.015em;
+  color: var(--text);
+  background: none;
+  border: 0;
+  padding: 0;
+  width: 100%;
+  text-align: left;
+}
+.marke-logo { font-size: 1.35rem; line-height: 1; }
+.marke-unter {
+  display: block;
+  font-size: .74rem;
+  color: var(--text-sehr-leise);
+  font-weight: 500;
+  letter-spacing: .02em;
+  margin-top: 2px;
+}
+
+.menue-liste { padding: 12px 12px 28px; flex: 1; }
+
+.menue-fuss {
+  padding: 12px;
+  border-top: 1px solid var(--linie);
+  position: sticky;
+  bottom: 0;
+  background: var(--flaeche-menue);
+}
+
+/* ---------------- Hauptbereich ---------------- */
+.haupt { min-width: 0; display: flex; flex-direction: column; }
+
+.kopfleiste {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 24px;
+  background: color-mix(in srgb, var(--flaeche) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--linie);
+  min-height: 56px;
+}
+
+.kopfleiste-pfad {
+  flex: 1;
+  min-width: 0;
+  font-size: .82rem;
+  color: var(--text-leise);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.kopfleiste-pfad b { color: var(--text); font-weight: 600; }
+
+.inhalt {
+  flex: 1;
+  padding: 32px 24px 96px;
+  width: 100%;
+  max-width: calc(var(--inhalt-breite) + 48px);
+  margin: 0 auto;
+}
+
+/* ---------------- Mobile ---------------- */
+.menue-knopf { display: none; }
+.abdunkler { display: none; }
+
+@media (max-width: 900px) {
+  .huelle { grid-template-columns: 1fr; }
+
+  .menue {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: min(320px, 86vw);
+    z-index: 60;
+    transform: translateX(-102%);
+    transition: transform .24s cubic-bezier(.4, 0, .2, 1);
+    box-shadow: var(--schatten-hoch);
+  }
+  .menue.offen { transform: translateX(0); }
+
+  .abdunkler {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(40, 33, 27, .42);
+    z-index: 50;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .24s ease;
+  }
+  .abdunkler.offen { opacity: 1; pointer-events: auto; }
+
+  .menue-knopf {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px; height: 38px;
+    border-radius: var(--rund-klein);
+    border: 1px solid var(--linie);
+    background: var(--flaeche-karte);
+    color: var(--text);
+    flex: none;
+  }
+
+  .inhalt { padding: 24px 16px 88px; }
+  .kopfleiste { padding: 10px 14px; }
+  h1 { font-size: 1.5rem; }
+}

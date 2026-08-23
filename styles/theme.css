@@ -1,0 +1,146 @@
+/* ============================================================
+   theme.css — Farben, Schrift, Grundtokens
+   Warme, augenfreundliche Palette. Kein Lila, kein hartes Schwarz.
+   Hell ist Standard, "weich-dunkel" per Schalter.
+   ============================================================ */
+
+:root {
+  /* --- Flächen --- */
+  --flaeche:          #faf7f2;  /* Seitenhintergrund, Sandbeige */
+  --flaeche-karte:    #fffdfa;  /* Karten, Cremeweiß */
+  --flaeche-menue:    #f4efe6;  /* Sidebar */
+  --flaeche-sanft:    #f0e9dd;  /* eingelassene Bereiche, Chips */
+
+  /* --- Text --- */
+  --text:             #3b332c;  /* Tinten-Braun */
+  --text-leise:       #7d7166;
+  --text-sehr-leise:  #a2968a;
+
+  /* --- Akzente --- */
+  --bernstein:        #c87d3f;  /* Aktion / Primärfarbe */
+  --bernstein-dunkel: #ad6730;
+  --bernstein-sanft:  #f7e9d9;
+  --moos:             #6d8c5a;  /* Erfolg */
+  --moos-sanft:       #e8efe1;
+  --ziegel:           #b5583f;  /* Tipp / Korrektur */
+  --ziegel-sanft:     #fbe7e0;
+  --himmel:           #4f7d80;  /* Info, warmes Petrol statt kaltem Blau */
+  --himmel-sanft:     #e3edec;
+
+  /* --- Linien & Schatten --- */
+  --linie:            #e7ddcd;
+  --linie-stark:      #d6c8b3;
+  --schatten:         0 1px 2px rgba(59, 51, 44, .04), 0 4px 16px rgba(59, 51, 44, .05);
+  --schatten-hoch:    0 2px 6px rgba(59, 51, 44, .06), 0 12px 32px rgba(59, 51, 44, .10);
+
+  /* --- Code --- */
+  --code-flaeche:     #34302a;
+  --code-text:        #f2ece0;
+  --code-leise:       #9b9083;
+  --code-string:      #c9b27a;
+  --code-keyword:     #e0956a;
+  --code-zahl:        #a8bf8e;
+  --code-funktion:    #86b0b2;
+
+  /* --- Maße --- */
+  --rund:             14px;
+  --rund-klein:       9px;
+  --menue-breite:     288px;
+  --inhalt-breite:    780px;
+
+  --schrift: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --schrift-code: "JetBrains Mono", ui-monospace, "SF Mono", "Menlo", monospace;
+}
+
+[data-theme="dunkel"] {
+  --flaeche:          #211f1c;  /* warmes Anthrazit, kein #000 */
+  --flaeche-karte:    #2a2723;
+  --flaeche-menue:    #262320;
+  --flaeche-sanft:    #332f2a;
+
+  --text:             #ece4d8;
+  --text-leise:       #b0a597;
+  --text-sehr-leise:  #857c70;
+
+  --bernstein:        #dc9a5f;
+  --bernstein-dunkel: #ecb07a;
+  --bernstein-sanft:  #3d3227;
+  --moos:             #9dbc86;
+  --moos-sanft:       #2e3729;
+  --ziegel:           #dd8e75;
+  --ziegel-sanft:     #3d2c26;
+  --himmel:           #7fb0b3;
+  --himmel-sanft:     #26332f;
+
+  --linie:            #3d382f;
+  --linie-stark:      #524b41;
+  --schatten:         0 1px 2px rgba(0, 0, 0, .2), 0 4px 16px rgba(0, 0, 0, .18);
+  --schatten-hoch:    0 2px 6px rgba(0, 0, 0, .25), 0 12px 32px rgba(0, 0, 0, .3);
+
+  --code-flaeche:     #1a1815;
+  --code-text:        #ece4d8;
+}
+
+/* ---------- Reset & Basis ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--schrift);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--flaeche);
+  -webkit-font-smoothing: antialiased;
+  transition: background .25s ease, color .25s ease;
+}
+
+h1, h2, h3, h4 { line-height: 1.25; margin: 0 0 .5em; font-weight: 650; letter-spacing: -.01em; }
+h1 { font-size: 1.85rem; }
+h2 { font-size: 1.3rem; }
+h3 { font-size: 1.05rem; }
+p  { margin: 0 0 1em; }
+p:last-child { margin-bottom: 0; }
+a { color: var(--bernstein-dunkel); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+
+ul, ol { margin: 0 0 1em; padding-left: 1.3em; }
+li { margin-bottom: .35em; }
+li:last-child { margin-bottom: 0; }
+
+button { font-family: inherit; font-size: inherit; cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+
+code {
+  font-family: var(--schrift-code);
+  font-size: .875em;
+  background: var(--flaeche-sanft);
+  color: var(--text);
+  padding: .12em .4em;
+  border-radius: 5px;
+  border: 1px solid var(--linie);
+}
+
+kbd {
+  font-family: var(--schrift-code);
+  font-size: .8em;
+  background: var(--flaeche-karte);
+  border: 1px solid var(--linie-stark);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  padding: .1em .45em;
+  white-space: nowrap;
+}
+
+strong { font-weight: 640; }
+
+:focus-visible {
+  outline: 2px solid var(--bernstein);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}

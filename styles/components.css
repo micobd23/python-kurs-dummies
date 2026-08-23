@@ -1,0 +1,671 @@
+/* ============================================================
+   components.css — alles Sichtbare: Menüpunkte, Karten,
+   Editor, Quiz, Feedback, Abzeichen
+   ============================================================ */
+
+/* ---------------- Knöpfe ---------------- */
+.knopf {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 18px;
+  border-radius: var(--rund-klein);
+  border: 1px solid transparent;
+  font-weight: 580;
+  font-size: .92rem;
+  line-height: 1.2;
+  transition: background .15s ease, border-color .15s ease, transform .1s ease, color .15s ease;
+}
+.knopf:active:not(:disabled) { transform: translateY(1px); }
+
+.knopf-primaer { background: var(--bernstein); color: #fff; }
+.knopf-primaer:hover:not(:disabled) { background: var(--bernstein-dunkel); }
+[data-theme="dunkel"] .knopf-primaer { color: #2a2018; }
+
+.knopf-still {
+  background: var(--flaeche-karte);
+  border-color: var(--linie-stark);
+  color: var(--text);
+}
+.knopf-still:hover:not(:disabled) { background: var(--flaeche-sanft); }
+
+.knopf-schlicht { background: none; color: var(--text-leise); padding: 8px 12px; }
+.knopf-schlicht:hover:not(:disabled) { color: var(--text); background: var(--flaeche-sanft); }
+
+.knopf:disabled { opacity: .45; }
+
+.knopf-erfolg { background: var(--moos); color: #fff; }
+[data-theme="dunkel"] .knopf-erfolg { color: #1e2519; }
+
+/* ---------------- Menüpunkte ---------------- */
+.menue-kapitel { margin-bottom: 4px; }
+
+.menue-kapitel-kopf {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  border: 0;
+  background: none;
+  border-radius: var(--rund-klein);
+  color: var(--text);
+  text-align: left;
+  transition: background .14s ease;
+}
+.menue-kapitel-kopf:hover { background: var(--flaeche-sanft); }
+.menue-kapitel-kopf[aria-expanded="true"] { background: var(--flaeche-sanft); }
+
+.menue-kapitel-titel { flex: 1; min-width: 0; font-size: .88rem; font-weight: 600; }
+.menue-kapitel-zahl { font-size: .7rem; color: var(--text-sehr-leise); font-weight: 500; display: block; }
+
+.pfeil { color: var(--text-sehr-leise); font-size: .7rem; transition: transform .18s ease; }
+.menue-kapitel-kopf[aria-expanded="true"] .pfeil { transform: rotate(90deg); }
+
+.menue-lektionen { padding: 2px 0 8px 14px; margin-left: 14px; border-left: 1px solid var(--linie); }
+
+.menue-lektion {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  width: 100%;
+  padding: 7px 9px;
+  border: 0;
+  background: none;
+  border-radius: var(--rund-klein);
+  color: var(--text-leise);
+  text-align: left;
+  font-size: .83rem;
+  line-height: 1.4;
+  transition: background .14s ease, color .14s ease;
+}
+.menue-lektion:hover:not(:disabled) { background: var(--flaeche-sanft); color: var(--text); }
+.menue-lektion.aktiv { background: var(--bernstein-sanft); color: var(--text); font-weight: 600; }
+.menue-lektion:disabled { color: var(--text-sehr-leise); opacity: .8; }
+
+.lektion-symbol { flex: none; width: 15px; text-align: center; font-size: .8rem; margin-top: .1em; }
+.lektion-symbol.fertig { color: var(--moos); }
+.lektion-symbol.offen { color: var(--text-sehr-leise); }
+
+/* ---------------- Fortschrittsring ---------------- */
+.ring { flex: none; width: 26px; height: 26px; transform: rotate(-90deg); }
+.ring-spur { stroke: var(--linie-stark); }
+.ring-fuell { stroke: var(--bernstein); transition: stroke-dasharray .5s ease; }
+.ring-fertig .ring-fuell { stroke: var(--moos); }
+
+/* ---------------- Balken ---------------- */
+.balken { height: 7px; background: var(--flaeche-sanft); border-radius: 99px; overflow: hidden; }
+.balken-fuell {
+  height: 100%;
+  background: linear-gradient(90deg, var(--bernstein), var(--moos));
+  border-radius: 99px;
+  transition: width .5s cubic-bezier(.4, 0, .2, 1);
+}
+
+/* ---------------- Punkte & Streak in der Kopfleiste ---------------- */
+.stat-gruppe { display: flex; align-items: center; gap: 6px; flex: none; }
+
+.stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 99px;
+  background: var(--flaeche-sanft);
+  border: 1px solid var(--linie);
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--text-leise);
+  white-space: nowrap;
+}
+.stat b { color: var(--text); font-weight: 680; }
+.stat.puls { animation: puls .5s ease; }
+@keyframes puls {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.14); background: var(--moos-sanft); }
+  100% { transform: scale(1); }
+}
+
+.thema-knopf {
+  flex: none;
+  width: 38px; height: 38px;
+  border-radius: var(--rund-klein);
+  border: 1px solid var(--linie);
+  background: var(--flaeche-karte);
+  color: var(--text-leise);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+}
+.thema-knopf:hover { color: var(--text); background: var(--flaeche-sanft); }
+
+/* ---------------- Karten ---------------- */
+.karte {
+  background: var(--flaeche-karte);
+  border: 1px solid var(--linie);
+  border-radius: var(--rund);
+  padding: 22px 24px;
+  margin-bottom: 18px;
+  box-shadow: var(--schatten);
+}
+@media (max-width: 900px) { .karte { padding: 18px 16px; } }
+
+.karte-marke {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: .72rem;
+  font-weight: 680;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--text-sehr-leise);
+  margin-bottom: 12px;
+}
+.karte-marke::before {
+  content: "";
+  width: 16px; height: 2px;
+  border-radius: 2px;
+  background: var(--bernstein);
+}
+
+/* ---------------- Lektionskopf ---------------- */
+.lektion-kopf { margin-bottom: 22px; }
+.lektion-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: .78rem;
+  color: var(--text-sehr-leise);
+  margin-bottom: 8px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: var(--flaeche-sanft);
+  border: 1px solid var(--linie);
+  font-weight: 600;
+  font-size: .74rem;
+  color: var(--text-leise);
+}
+.chip-erfolg { background: var(--moos-sanft); border-color: transparent; color: var(--moos); }
+
+/* ---------------- Codeblöcke ---------------- */
+.code-block {
+  background: var(--code-flaeche);
+  border-radius: var(--rund-klein);
+  overflow: hidden;
+  margin: 0 0 14px;
+  border: 1px solid rgba(0, 0, 0, .18);
+}
+.code-kopf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 13px;
+  background: rgba(255, 255, 255, .05);
+  color: var(--code-leise);
+  font-size: .73rem;
+  font-family: var(--schrift-code);
+  border-bottom: 1px solid rgba(255, 255, 255, .07);
+}
+.code-block pre {
+  margin: 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  font-family: var(--schrift-code);
+  font-size: .845rem;
+  line-height: 1.65;
+  color: var(--code-text);
+  tab-size: 4;
+}
+.kopier-knopf {
+  background: none;
+  border: 1px solid rgba(255, 255, 255, .16);
+  color: var(--code-leise);
+  border-radius: 6px;
+  padding: 2px 9px;
+  font-size: .72rem;
+  font-family: var(--schrift);
+}
+.kopier-knopf:hover { color: var(--code-text); border-color: rgba(255, 255, 255, .35); }
+
+/* einfache Syntaxfarben */
+.tok-key { color: var(--code-keyword); }
+.tok-str { color: var(--code-string); }
+.tok-num { color: var(--code-zahl); }
+.tok-fun { color: var(--code-funktion); }
+.tok-com { color: var(--code-leise); font-style: italic; }
+
+/* Erklärzeilen unter dem Beispiel */
+.erklaer-liste { list-style: none; padding: 0; margin: 0; }
+.erklaer-liste li {
+  display: flex;
+  gap: 10px;
+  padding: 7px 0;
+  border-top: 1px dashed var(--linie);
+  font-size: .92rem;
+  color: var(--text-leise);
+}
+.erklaer-liste li:first-child { border-top: 0; }
+.erklaer-liste li::before { content: "→"; color: var(--bernstein); flex: none; font-weight: 700; }
+
+/* ---------------- Hinweisboxen ---------------- */
+.notiz {
+  display: flex;
+  gap: 11px;
+  padding: 13px 15px;
+  border-radius: var(--rund-klein);
+  font-size: .9rem;
+  line-height: 1.55;
+  margin: 0 0 14px;
+}
+.notiz:last-child { margin-bottom: 0; }
+.notiz-symbol { flex: none; font-size: 1rem; line-height: 1.4; }
+.notiz-info  { background: var(--himmel-sanft); color: var(--text); }
+.notiz-warn  { background: var(--ziegel-sanft); color: var(--text); }
+.notiz-gut   { background: var(--moos-sanft); color: var(--text); }
+
+/* ---------------- Editor ---------------- */
+.editor-huelle {
+  background: var(--code-flaeche);
+  border-radius: var(--rund-klein);
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, .18);
+  margin-bottom: 14px;
+  transition: box-shadow .15s ease;
+}
+.editor-huelle:focus-within { box-shadow: 0 0 0 3px var(--bernstein-sanft); border-color: var(--bernstein); }
+
+.editor {
+  display: block;
+  width: 100%;
+  min-height: 150px;
+  padding: 14px 16px;
+  border: 0;
+  resize: vertical;
+  background: transparent;
+  color: var(--code-text);
+  font-family: var(--schrift-code);
+  font-size: .865rem;
+  line-height: 1.7;
+  tab-size: 4;
+  outline: none;
+}
+.editor::placeholder { color: var(--code-leise); }
+
+.ausgabe-block {
+  background: var(--code-flaeche);
+  border-radius: var(--rund-klein);
+  border: 1px solid rgba(0, 0, 0, .18);
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+.ausgabe-block pre {
+  margin: 0;
+  padding: 12px 16px;
+  font-family: var(--schrift-code);
+  font-size: .83rem;
+  line-height: 1.6;
+  color: var(--code-text);
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+/* ---------------- Aktionsleiste der Übung ---------------- */
+.uebung-leiste {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 4px;
+}
+.uebung-leiste .schub { margin-left: auto; }
+@media (max-width: 560px) {
+  .uebung-leiste .schub { margin-left: 0; width: 100%; }
+  .uebung-leiste .schub .knopf { width: 100%; }
+}
+
+/* ---------------- Quiz ---------------- */
+.quiz-liste { display: flex; flex-direction: column; gap: 9px; margin-bottom: 16px; }
+
+.quiz-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 13px 15px;
+  border: 1px solid var(--linie);
+  border-radius: var(--rund-klein);
+  background: var(--flaeche-karte);
+  text-align: left;
+  color: var(--text);
+  font-size: .93rem;
+  line-height: 1.5;
+  width: 100%;
+  transition: border-color .14s ease, background .14s ease;
+}
+.quiz-option:hover:not(:disabled) { border-color: var(--linie-stark); background: var(--flaeche-sanft); }
+.quiz-option.gewaehlt { border-color: var(--bernstein); background: var(--bernstein-sanft); }
+.quiz-option.richtig  { border-color: var(--moos); background: var(--moos-sanft); }
+.quiz-option.falsch   { border-color: var(--ziegel); background: var(--ziegel-sanft); }
+.quiz-option:disabled { cursor: default; }
+
+.quiz-kaestchen {
+  flex: none;
+  width: 20px; height: 20px;
+  border-radius: 6px;
+  border: 1.5px solid var(--linie-stark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .7rem;
+  color: transparent;
+  margin-top: .1em;
+  transition: all .14s ease;
+}
+.quiz-option[data-mehrfach="false"] .quiz-kaestchen { border-radius: 99px; }
+.quiz-option.gewaehlt .quiz-kaestchen { border-color: var(--bernstein); background: var(--bernstein); color: #fff; }
+.quiz-option.richtig  .quiz-kaestchen { border-color: var(--moos); background: var(--moos); color: #fff; }
+.quiz-option.falsch   .quiz-kaestchen { border-color: var(--ziegel); background: var(--ziegel); color: #fff; }
+
+/* ---------------- Lückentext ---------------- */
+.luecke-satz {
+  font-family: var(--schrift-code);
+  font-size: .9rem;
+  line-height: 2.4;
+  background: var(--flaeche-sanft);
+  border: 1px solid var(--linie);
+  border-radius: var(--rund-klein);
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  white-space: pre-wrap;
+}
+.luecke-feld {
+  font-family: var(--schrift-code);
+  font-size: .88rem;
+  padding: 3px 8px;
+  min-width: 90px;
+  width: 9ch;
+  border: 1px solid var(--linie-stark);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: var(--flaeche-karte);
+  color: var(--text);
+  outline: none;
+}
+.luecke-feld:focus { border-color: var(--bernstein); box-shadow: 0 0 0 3px var(--bernstein-sanft); }
+.luecke-feld.richtig { border-color: var(--moos); background: var(--moos-sanft); }
+.luecke-feld.falsch  { border-color: var(--ziegel); background: var(--ziegel-sanft); }
+
+/* ---------------- Sortieren ---------------- */
+.sortier-liste { display: flex; flex-direction: column; gap: 7px; margin-bottom: 14px; }
+.sortier-zeile {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 12px;
+  background: var(--flaeche-karte);
+  border: 1px solid var(--linie);
+  border-radius: var(--rund-klein);
+  font-family: var(--schrift-code);
+  font-size: .85rem;
+  white-space: pre;
+  overflow-x: auto;
+}
+.sortier-zeile.richtig { border-color: var(--moos); background: var(--moos-sanft); }
+.sortier-zeile.falsch  { border-color: var(--ziegel); background: var(--ziegel-sanft); }
+.sortier-griffe { display: flex; flex-direction: column; gap: 2px; flex: none; }
+.sortier-griffe button {
+  width: 24px; height: 17px;
+  border: 1px solid var(--linie);
+  background: var(--flaeche-sanft);
+  color: var(--text-leise);
+  border-radius: 5px;
+  font-size: .6rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.sortier-griffe button:hover:not(:disabled) { background: var(--bernstein-sanft); color: var(--text); }
+.sortier-griffe button:disabled { opacity: .3; }
+.sortier-text { flex: 1; min-width: 0; }
+
+/* ---------------- Feedback ---------------- */
+.feedback { margin-bottom: 14px; animation: einblenden .22s ease; }
+@keyframes einblenden {
+  from { opacity: 0; transform: translateY(-5px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.tipp-karte {
+  border-left: 3px solid var(--ziegel);
+  background: var(--ziegel-sanft);
+  border-radius: var(--rund-klein);
+  padding: 14px 16px;
+  margin-bottom: 10px;
+}
+.tipp-kopf {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 660;
+  font-size: .85rem;
+  color: var(--ziegel);
+  margin-bottom: 6px;
+}
+[data-theme="dunkel"] .tipp-kopf { color: var(--ziegel); }
+.tipp-text { font-size: .92rem; line-height: 1.6; }
+
+.erfolg-karte {
+  border-left: 3px solid var(--moos);
+  background: var(--moos-sanft);
+  border-radius: var(--rund-klein);
+  padding: 14px 16px;
+}
+.erfolg-kopf {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 660;
+  font-size: .95rem;
+  color: var(--moos);
+  margin-bottom: 4px;
+}
+
+/* Fehler: zwei Spalten – Original & Übersetzung */
+.fehler-gitter {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--linie);
+  border: 1px solid var(--linie);
+  border-radius: var(--rund-klein);
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+@media (max-width: 700px) { .fehler-gitter { grid-template-columns: 1fr; } }
+
+.fehler-feld { background: var(--flaeche-karte); padding: 12px 14px; }
+.fehler-feld h4 {
+  font-size: .7rem;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--text-sehr-leise);
+  margin: 0 0 7px;
+}
+.fehler-feld pre {
+  margin: 0;
+  font-family: var(--schrift-code);
+  font-size: .78rem;
+  line-height: 1.55;
+  color: var(--ziegel);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.fehler-feld p { font-size: .88rem; line-height: 1.55; margin: 0; }
+
+/* ---------------- Startseite / Kapitelkarten ---------------- */
+.held { margin-bottom: 30px; }
+.held h1 { margin-bottom: 10px; }
+.held-text { font-size: 1.03rem; color: var(--text-leise); max-width: 62ch; }
+
+.kapitel-gitter { display: grid; gap: 14px; margin-bottom: 26px; }
+
+.kapitel-karte {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  text-align: left;
+  background: var(--flaeche-karte);
+  border: 1px solid var(--linie);
+  border-radius: var(--rund);
+  padding: 18px 20px;
+  color: var(--text);
+  box-shadow: var(--schatten);
+  transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+}
+.kapitel-karte:hover { border-color: var(--bernstein); transform: translateY(-2px); box-shadow: var(--schatten-hoch); }
+.kapitel-karte-symbol {
+  flex: none;
+  width: 46px; height: 46px;
+  border-radius: 12px;
+  background: var(--bernstein-sanft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+}
+.kapitel-karte-inhalt { flex: 1; min-width: 0; }
+.kapitel-karte h3 { margin: 0 0 3px; font-size: 1rem; }
+.kapitel-karte p { font-size: .87rem; color: var(--text-leise); margin: 0 0 9px; }
+
+/* ---------------- Abzeichen ---------------- */
+.abzeichen-reihe { display: flex; gap: 10px; flex-wrap: wrap; }
+.abzeichen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 13px 16px;
+  border-radius: var(--rund-klein);
+  border: 1px dashed var(--linie-stark);
+  background: var(--flaeche-sanft);
+  min-width: 92px;
+  text-align: center;
+}
+.abzeichen.verdient {
+  border-style: solid;
+  border-color: var(--bernstein);
+  background: var(--bernstein-sanft);
+}
+.abzeichen-symbol { font-size: 1.5rem; filter: grayscale(1); opacity: .35; }
+.abzeichen.verdient .abzeichen-symbol { filter: none; opacity: 1; }
+.abzeichen-name { font-size: .72rem; font-weight: 620; color: var(--text-leise); }
+.abzeichen.verdient .abzeichen-name { color: var(--text); }
+
+/* ---------------- Fußnavigation ---------------- */
+.blaettern {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--linie);
+}
+.blaettern .rechts { margin-left: auto; }
+
+.gesperrt-hinweis {
+  font-size: .82rem;
+  color: var(--text-sehr-leise);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ---------------- Spickzettel ---------------- */
+.spick-tabelle { width: 100%; border-collapse: collapse; font-size: .89rem; }
+.spick-tabelle th {
+  text-align: left;
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--text-sehr-leise);
+  padding: 0 0 8px;
+  border-bottom: 1px solid var(--linie);
+}
+.spick-tabelle td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--linie); vertical-align: top; }
+.spick-tabelle td:first-child { width: 42%; }
+.spick-tabelle code { background: var(--code-flaeche); color: var(--code-text); border-color: transparent; font-size: .82rem; }
+.spick-tabelle tr:last-child td { border-bottom: 0; }
+
+/* ---------------- Konfetti ---------------- */
+.konfetti-buehne {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  overflow: hidden;
+}
+.konfetti-stueck {
+  position: absolute;
+  width: 9px; height: 14px;
+  border-radius: 2px;
+  animation: fallen linear forwards;
+}
+@keyframes fallen {
+  0%   { transform: translateY(-8vh) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(105vh) rotate(720deg); opacity: .15; }
+}
+
+/* ---------------- Ladeanzeige Pyodide ---------------- */
+.laden {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 15px;
+  border-radius: var(--rund-klein);
+  background: var(--himmel-sanft);
+  font-size: .89rem;
+  color: var(--text);
+  margin-bottom: 14px;
+}
+.dreher {
+  flex: none;
+  width: 16px; height: 16px;
+  border: 2px solid var(--himmel);
+  border-top-color: transparent;
+  border-radius: 99px;
+  animation: drehen .7s linear infinite;
+}
+@keyframes drehen { to { transform: rotate(360deg); } }
+
+/* ---------------- Kleinkram ---------------- */
+.leise { color: var(--text-leise); font-size: .88rem; }
+.zentriert { text-align: center; }
+.abstand-oben { margin-top: 22px; }
+.nur-lesbar { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Codeblöcke sollen NICHT die Chip-Optik der Inline-<code> erben */
+.code-block pre code,
+.ausgabe-block pre code {
+  background: none;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+  font-size: inherit;
+  color: inherit;
+}
+
+/* [hidden] muss stärker sein als die display-Regeln der Klassen
+   (sonst bleibt z. B. "Lösung ansehen" sichtbar, obwohl es gesperrt ist) */
+[hidden] { display: none !important; }
